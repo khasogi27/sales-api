@@ -9,10 +9,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import id.sales.api.model.DistChannel;
 import id.sales.api.model.Division;
+import id.sales.api.model.Product;
 import id.sales.api.model.SalesOrderType;
 import id.sales.api.model.SalesOrg;
 import id.sales.api.service.MasterDataService;
-
 
 @RestController
 @RequestMapping("/api/master")
@@ -36,9 +36,15 @@ public class MasterDataController {
     return service.getAllDistChannels();
   }
 
-  @GetMapping("/divisons")
+  @GetMapping("/divisions")
   public List<Division> getDivisions() {
     return service.getAllDivisions();
   }
+
+  @GetMapping("/products")
+  public List<Product> getProducts() {
+    return service.getAllProducts();
+  }
+  
   
 }

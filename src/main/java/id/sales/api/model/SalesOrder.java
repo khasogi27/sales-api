@@ -14,12 +14,16 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "sales_order")
 @Getter @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class SalesOrder {
   @Id
   private String id;
@@ -42,7 +46,6 @@ public class SalesOrder {
   @JoinColumn(name = "sales_org_code")
   private SalesOrg salesOrg;
 
-
   @ManyToOne
   @JoinColumn(name = "dist_channel_code")
   private DistChannel distChannel;
@@ -50,6 +53,9 @@ public class SalesOrder {
   @ManyToOne
   @JoinColumn(name = "customer_id")
   private Customer customer;
+
+  @JoinColumn(name = "customer_name")
+  private String customerName;
 
   @ManyToOne
   @JoinColumn(name = "division_code")

@@ -7,10 +7,12 @@ import org.springframework.stereotype.Service;
 
 import id.sales.api.model.DistChannel;
 import id.sales.api.model.Division;
+import id.sales.api.model.Product;
 import id.sales.api.model.SalesOrderType;
 import id.sales.api.model.SalesOrg;
 import id.sales.api.repo.DistChannelRepo;
 import id.sales.api.repo.DivisionRepo;
+import id.sales.api.repo.ProductRepo;
 import id.sales.api.repo.SalesOrderTypeRepo;
 import id.sales.api.repo.SalesOrgRepo;
 
@@ -29,6 +31,9 @@ public class MasterDataService {
   @Autowired
   private DivisionRepo divisionRepo;
 
+  @Autowired
+  private ProductRepo productRepo;
+
   public List<SalesOrderType> getAllSalesOrderTypes() {
     return salesOrderTypeRepo.findAll();
   }
@@ -43,6 +48,10 @@ public class MasterDataService {
 
   public List<Division> getAllDivisions() {
     return divisionRepo.findAll();
+  }
+
+  public List<Product> getAllProducts() {
+    return productRepo.findAll();
   }
 
 }

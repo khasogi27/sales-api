@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import id.sales.api.dto.SalesOrderDTO;
 import id.sales.api.model.OrderStatus;
 import id.sales.api.model.SalesOrder;
 import id.sales.api.service.SalesOrderService;
@@ -27,7 +28,7 @@ public class SalesOrderController {
   private SalesOrderService service;
 
   @GetMapping
-  public List<SalesOrder> listAllOrders() {
+  public List<SalesOrder> getListAllOrders() {
     return service.getAllOrders();
   }
 
@@ -36,17 +37,21 @@ public class SalesOrderController {
     return service.getRevenueReport();
   }
 
+  @GetMapping("/{id}")
+  public ResponseEntity<SalesOrder> getOrder(@PathVariable String id) {
+    return service.getOrderById(id)
+      .map(ResponseEntity::ok)
+      .orElse(ResponseEntity.notFound().build());
+  }
+  
   @PostMapping
-  public ResponseEntity<SalesOrder> createOrder(@RequestBody SalesOrder order) {
-    SalesOrder saveOrder = service.saveOrder(order);
-    return ResponseEntity.ok(saveOrder);
+  public ResponseEntity<SalesOrder> createOrder(@RequestBody SalesOrderDTO orderDto) {
+    SalesOrder newOrder = service.saveOrderFromDto(orderDto);
+    return ResponseEntity.ok(newOrder);
   }
 
   @PatchMapping("/{id}/status")
-  public ResponseEntity<SalesOrder> updateStatus(
-    @PathVariable String id, 
-    @RequestParam OrderStatus status) {
-    
+  public ResponseEntity<SalesOrder> updateStatus(@PathVariable String id, @RequestParam OrderStatus status) {
     SalesOrder updatedOrder = service.updateStatus(id, status);
     return ResponseEntity.ok(updatedOrder);
   }
@@ -67,4 +72,5 @@ public class SalesOrderController {
     service.deleteOrder(id);
     return ResponseEntity.ok("Order " + id + " deteled Successfully!");
   }
+  
 }
